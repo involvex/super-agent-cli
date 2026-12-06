@@ -17,7 +17,22 @@ jobs:
         uses: oven-sh/setup-bun@v1
 
       - run: bun i && bun run build
-      - uses: FirebaseExtended/action-hosting-deploy@v0
+
+      - name: Check Firebase deploy credentials
+        id: firebase_credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SUPER_AGENT_CLI }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping Firebase Hosting preview — set repository secret FIREBASE_SERVICE_ACCOUNT_SUPER_AGENT_CLI to enable."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy Firebase Hosting preview
+        if: steps.firebase_credentials.outputs.configured == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SUPER_AGENT_CLI }}
