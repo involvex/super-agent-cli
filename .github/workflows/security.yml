@@ -16,6 +16,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v1
@@ -26,9 +28,32 @@ jobs:
       - name: Run Security Audit
         run: bun audit --audit-level=high
 
-      - name: Scan for Secrets
+      - name: Scan for Secrets (pull request)
+        if: github.event_name == 'pull_request'
         uses: trufflesecurity/trufflehog@v3.100.1
         with:
           path: ./
-          baseRef: ${{ github.event.pull_request.base.ref || github.ref }}
-          headRef: ${{ github.event.pull_request.head.ref || github.sha }}
+          base: ${{ github.event.pull_request.base.sha }}
+          head: ${{ github.event.pull_request.head.sha }}
+
+      - name: Scan for Secrets (push)
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        uses: trufflesecurity/trufflehog@v3.100.1
+        with:
+          path: ./
+          base: ${{ github.event.before }}
+          head: ${{ github.sha }}
+
+      - name: Scan for Secrets (push, initial)
+        if: github.event_name == 'push' && github.event.before == '0000000000000000000000000000000000000000'
+        uses: trufflesecurity/trufflehog@v3.100.1
+        with:
+          path: ./
+          extra_args: --only-verified
+
+      - name: Scan for Secrets (schedule)
+        if: github.event_name == 'schedule'
+        uses: trufflesecurity/trufflehog@v3.100.1
+        with:
+          path: ./
+          extra_args: --only-verified

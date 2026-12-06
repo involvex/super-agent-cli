@@ -64,14 +64,17 @@
     "typecheck": "tsc --noEmit"
   },
   "overrides": {
-    "@modelcontextprotocol/sdk": "^1.26.0",
-    "axios": "^1.13.5"
+    "@grpc/grpc-js": "^1.13.6",
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "axios": "^1.20.0",
+    "ip-address": "^10.3.1",
+    "tmp": "^0.2.7"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
-    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
     "@types/mime": "^4.0.0",
-    "axios": "^1.18.1",
+    "axios": "^1.20.0",
     "bcrypt": "^6.0.0",
     "cfonts": "^3.3.1",
     "chalk": "^5.6.2",
@@ -90,9 +93,9 @@
     "openai": "^6.45.0",
     "react": "^19.2.7",
     "ripgrep-node": "^1.0.0",
-    "shell-quote": "^1.9.0",
+    "shell-quote": "^1.11.0",
     "tiktoken": "^1.0.22",
-    "ws": "^8.21.0"
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "@types/fs-extra": "^11.0.4",
